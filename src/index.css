@@ -1,0 +1,211 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #080d24;
+  --color-ink-2: #111a3a;
+  --color-ink-3: #1a2552;
+  --color-line: rgba(255, 255, 255, 0.09);
+  --color-violet: #7955ff;
+  --color-violet-2: #9b82ff;
+  --color-cyan: #25d9ff;
+  --color-gold: #ffca45;
+  --color-gold-2: #ffdf8a;
+  --color-success: #20d99a;
+  --color-danger: #ff5277;
+  --color-warn: #ff9f45;
+  --color-text: #f8faff;
+  --color-muted: #a8b2d8;
+  --color-faint: #6f7aa8;
+  --font-display: 'Manrope Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Nunito Sans Variable', 'Segoe UI', system-ui, sans-serif;
+  --radius-xl2: 1.25rem;
+  --shadow-glow: 0 0 0 1px rgba(121, 85, 255, 0.35), 0 10px 40px -10px rgba(121, 85, 255, 0.55);
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-pulse-soft: pulse-soft 1s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.4s linear infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  @keyframes pulse-soft {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.06);
+    }
+  }
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+}
+
+:root {
+  color-scheme: dark;
+  --bg-a: #080d24;
+  --bg-b: #111a3a;
+  --glow-a: rgba(121, 85, 255, 0.35);
+  --glow-b: rgba(37, 217, 255, 0.18);
+  --accent: #7955ff;
+  --accent-2: #25d9ff;
+}
+
+html[data-theme='arena'] {
+  --bg-a: #07080f;
+  --bg-b: #141729;
+  --glow-a: rgba(255, 82, 119, 0.22);
+  --glow-b: rgba(255, 202, 69, 0.16);
+  --accent: #ff5277;
+  --accent-2: #ffca45;
+}
+
+html[data-theme='colors'] {
+  --bg-a: #142a72;
+  --bg-b: #1d4a9e;
+  --glow-a: rgba(59, 206, 172, 0.35);
+  --glow-b: rgba(255, 119, 200, 0.28);
+  --accent: #3bceac;
+  --accent-2: #ffd23f;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-a);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+.app-bg {
+  background:
+    radial-gradient(1200px 700px at 15% -10%, var(--glow-a), transparent 60%),
+    radial-gradient(900px 600px at 110% 20%, var(--glow-b), transparent 60%),
+    radial-gradient(1000px 800px at 50% 120%, rgba(121, 85, 255, 0.18), transparent 60%),
+    linear-gradient(180deg, var(--bg-a), var(--bg-b));
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-cyan);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+::selection {
+  background: rgba(121, 85, 255, 0.5);
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(26, 37, 82, 0.72), rgba(17, 26, 58, 0.66));
+  border: 1px solid var(--color-line);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 20px 50px -24px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+}
+
+html.perf .glass,
+html.perf [class*='backdrop-blur'] {
+  backdrop-filter: none;
+}
+
+.glass-strong {
+  background: linear-gradient(180deg, rgba(30, 42, 92, 0.94), rgba(17, 26, 58, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.8);
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, #fff 0%, #ffe39a 35%, #ffca45 55%, #25d9ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-text {
+  background: linear-gradient(180deg, #fff3c4, #ffca45 55%, #c98a10);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+.katex {
+  font-size: 1.08em;
+}
+.katex-display {
+  margin: 0.4em 0;
+}
+
+input[type='range'] {
+  accent-color: var(--color-violet);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+@media print {
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-page {
+    page-break-after: always;
+  }
+}
+.print-only {
+  display: none;
+}
